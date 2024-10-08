@@ -25,9 +25,9 @@ Cette application devra respecter les contraintes suivantes :
 - Mise en place d’une structure MVC (modèle - vue - contrôleur) 
 - Utilisation de docker et de docker compose pour l’infrastructure
 
-## Fonctionnalités attendues : 
+### Fonctionnalités attendues : 
 
-### Fonctionnalité de login et mise en session de l’utilisateur.
+Fonctionnalité de login et mise en session de l’utilisateur.
 
 Une fois connecté (et seulement une fois connecté), les fonctionnalités suivantes doivent être mise à disposition de l’utilisateur
 - Listing des tâches
@@ -65,7 +65,7 @@ En plus des contraintes précédentes, l’API todo devra respecter les instruct
 - Architecture hexagonale
 - Routes spécifiques commençant par www.domaine.com/api/xxx
 
-## Fonctionnalités attendues : 
+### Fonctionnalités attendues : 
 - Endpoint de listing / recherche des tâches (pour simplifier, pas de pagination)
 - Endpoint de création d’une tâche
 
