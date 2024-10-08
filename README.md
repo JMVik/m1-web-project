@@ -46,8 +46,11 @@ L’expérience utilisateur et l’ergonomie sont à votre discrétion, cependan
 
 Pour le login
 
+![image info](./sujet/login.png)
 
 Pour la fenêtre une fois connecté
+
+![image info](./sujet/home.png)
 
 La notation se fera de la manière suivante : 
 - 9 points pour les use cases
