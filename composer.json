@@ -2,7 +2,7 @@
     "require": {
         "slim/slim": "4.*",
         "slim/psr7": "^1.7",
-        "twig/twig": "*"
+        "slim/twig-view": "*"
     },
     "autoload": {
         "psr-4": {
