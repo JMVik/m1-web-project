@@ -3,5 +3,10 @@
         "slim/slim": "4.*",
         "slim/psr7": "^1.7",
         "twig/twig": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "TodosAPI\\": "src"
+        }
     }
 }
