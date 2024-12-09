@@ -36,6 +36,18 @@ $container->set(UserController::class, function($c) {
     return new UserController($c->get(AuthService::class));
 });
 
+$container->set(TodosAPI\Repositories\ITodoRepository::class, function($c) {
+    return new TodosAPI\Repositories\TodoRepository($c->get(PDO::class));
+});
+
+$container->set(TodosAPI\Services\ITodoService::class, function($c) {
+    return new TodosAPI\Services\TodoService($c->get(TodosAPI\Repositories\ITodoRepository::class));
+});
+
+$container->set(TodosAPI\Controllers\TodoController::class, function($c) {
+    return new TodosAPI\Controllers\TodoController($c->get(TodosAPI\Services\ITodoService::class));
+});
+
 $app = AppFactory::createFromContainer($container);
 
 $twig = Twig::create(__DIR__ . '/../templates', ['cache' => false]);
@@ -44,11 +56,15 @@ $app->add(TwigMiddleware::create($app, $twig));
 $app->addErrorMiddleware(true, true, true); # Temp for development
 $app->addRoutingMiddleware();
 
-$app->get('/', function (Request $request, Response $response, $args) {
+$app->get('/', function (Request $request, Response $response, $args) use ($container) {
     session_start();
+    $todoService = $container->get(TodosAPI\Services\ITodoService::class);
+    $todos = $_SESSION['user'] ? $todoService->getUserTodos($_SESSION['user']['id']) : [];
+
     $view = Twig::fromRequest($request);
     return $view->render($response, 'home.twig', [
-        'session' => $_SESSION
+        'session' => $_SESSION,
+        'todos' => $todos
     ]);
 });
 
@@ -56,5 +72,8 @@ $app->get('/auth', [UserController::class, '__invoke']);
 $app->post('/login', [UserController::class, 'login']);
 $app->post('/register', [UserController::class, 'register']);
 $app->get('/logout', [UserController::class, 'logout']);
+
+$app->get('/todos', [TodosAPI\Controllers\TodoController::class, 'index']);
+$app->post('/todos', [TodosAPI\Controllers\TodoController::class, 'create']);
 
 $app->run();
