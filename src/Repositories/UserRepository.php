@@ -3,9 +3,9 @@ namespace TodosAPI\Repositories;
 
 use PDO;
 use TodosAPI\Models\User;
-use TodosAPI\Repositories\IAuthRepository;
+use TodosAPI\Repositories\IUserRepository;
 
-class AuthRepository implements IAuthRepository
+class UserRepository implements IUserRepository
 {
     private PDO $db;
 
@@ -34,5 +34,12 @@ class AuthRepository implements IAuthRepository
             'email' => $userData['email'],
             'password' => $userData['password']
         ]);
+    }
+
+    public function getAllUsers(): array
+    {
+        $stmt = $this->db->prepare("SELECT id, email FROM users");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

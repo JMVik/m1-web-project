@@ -5,13 +5,13 @@ namespace TodosAPI\Controllers;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Slim\Views\Twig;
-use TodosAPI\Services\IAuthService;
+use TodosAPI\Services\IUserService;
 
 class UserController
 {
-    private IAuthService $authService;
+    private IUserService $authService;
 
-    public function __construct(IAuthService $authService)
+    public function __construct(IUserService $authService)
     {
         $this->authService = $authService;
     }
@@ -36,7 +36,6 @@ class UserController
                     ->withStatus(302);
             }
 
-            session_start();
             $_SESSION['user'] = $user->toArray();
 
             return $response->withHeader('Location', '/')
@@ -54,7 +53,6 @@ class UserController
         try {
             $user = $this->authService->register($data);
 
-            session_start();
             $_SESSION['user'] = $user->toArray();
 
             return $response->withHeader('Location', '/')
@@ -67,7 +65,6 @@ class UserController
 
     public function logout(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        session_start();
         session_destroy();
 
         return $response->withHeader('Location', '/auth')

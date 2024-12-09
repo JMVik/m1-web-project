@@ -19,11 +19,9 @@
                         <label for="assigned_to" class="form-label">Assigner à</label>
                         <select class="form-select" id="assigned_to" name="assigned_to">
                             <option value="">Choisir un utilisateur</option>
-                            {% if user is defined %}
-                                {% for user in users %}
-                                    <option value="{{ user.id }}">{{ user.email }}</option>
-                                {% endfor %}
-                            {% endif %}
+                            {% for user in users %}
+                                <option value="{{ user.id }}">{{ user.email }}</option>
+                            {% endfor %}
                         </select>
                     </div>
                     <div class="mb-3">

@@ -1,8 +1,17 @@
 <?php
 
 use TodosAPI\Controllers\UserController;
-use TodosAPI\Services\AuthService;
-use TodosAPI\Repositories\AuthRepository;
+use TodosAPI\Services\UserService;
+use TodosAPI\Repositories\UserRepository;
+use TodosAPI\Services\IUserService;
+use TodosAPI\Repositories\IUserRepository;
+
+use TodosAPI\Controllers\TodoController;
+use TodosAPI\Services\TodoService;
+use TodosAPI\Repositories\TodoRepository;
+use TodosAPI\Services\ITodoService;
+use TodosAPI\Repositories\ITodoRepository;
+
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Factory\AppFactory;
@@ -24,28 +33,28 @@ $container->set(PDO::class, function() {
 });
 
 // Services configuration
-$container->set(AuthRepository::class, function($c) {
-    return new AuthRepository($c->get(PDO::class));
+$container->set(IUserRepository::class, function($c) {
+    return new UserRepository($c->get(PDO::class));
 });
 
-$container->set(AuthService::class, function($c) {
-    return new AuthService($c->get(AuthRepository::class));
+$container->set(IUserService::class, function($c) {
+    return new UserService($c->get(IUserRepository::class));
 });
 
 $container->set(UserController::class, function($c) {
-    return new UserController($c->get(AuthService::class));
+    return new UserController($c->get(IUserService::class));
 });
 
-$container->set(TodosAPI\Repositories\ITodoRepository::class, function($c) {
-    return new TodosAPI\Repositories\TodoRepository($c->get(PDO::class));
+$container->set(ITodoRepository::class, function($c) {
+    return new TodoRepository($c->get(PDO::class));
 });
 
-$container->set(TodosAPI\Services\ITodoService::class, function($c) {
-    return new TodosAPI\Services\TodoService($c->get(TodosAPI\Repositories\ITodoRepository::class));
+$container->set(ITodoService::class, function($c) {
+    return new TodoService($c->get(ITodoRepository::class));
 });
 
-$container->set(TodosAPI\Controllers\TodoController::class, function($c) {
-    return new TodosAPI\Controllers\TodoController($c->get(TodosAPI\Services\ITodoService::class));
+$container->set(TodoController::class, function($c) {
+    return new TodoController($c->get(ITodoService::class));
 });
 
 $app = AppFactory::createFromContainer($container);
@@ -56,22 +65,37 @@ $app->add(TwigMiddleware::create($app, $twig));
 $app->addErrorMiddleware(true, true, true); # Temp for development
 $app->addRoutingMiddleware();
 
-$app->get('/', function (Request $request, Response $response, $args) use ($container) {
+$app->add(function ($request, $handler) {
     session_start();
-    $todoService = $container->get(TodosAPI\Services\ITodoService::class);
-    $todos = $_SESSION['user'] ? $todoService->getUserTodos($_SESSION['user']['id']) : [];
-
-    $view = Twig::fromRequest($request);
-    return $view->render($response, 'home.twig', [
-        'session' => $_SESSION,
-        'todos' => $todos
-    ]);
+    return $handler->handle($request);
 });
 
 $app->get('/auth', [UserController::class, '__invoke']);
 $app->post('/login', [UserController::class, 'login']);
 $app->post('/register', [UserController::class, 'register']);
 $app->get('/logout', [UserController::class, 'logout']);
+
+$app->get('/', function (Request $request, Response $response, $args) use ($container) {
+    if (!isset($_SESSION['user'])) {
+        $view = Twig::fromRequest($request);
+        return $view->render($response, 'home.twig', [
+            'session' => $_SESSION
+        ]);
+    }
+
+    $todoService = $container->get(TodosAPI\Services\ITodoService::class);
+    $todos = $todoService->getUserTodos($_SESSION['user']['id']);
+
+    $userService = $container->get(TodosAPI\Services\IUserService::class);
+    $users = $userService->getAllUsers();
+
+    $view = Twig::fromRequest($request);
+    return $view->render($response, 'home.twig', [
+        'session' => $_SESSION,
+        'todos' => $todos,
+        'users' => $users
+    ]);
+});
 
 $app->get('/todos', [TodosAPI\Controllers\TodoController::class, 'index']);
 $app->post('/todos', [TodosAPI\Controllers\TodoController::class, 'create']);

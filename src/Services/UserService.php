@@ -3,14 +3,14 @@ namespace TodosAPI\Services;
 
 use Exception;
 use TodosAPI\Models\User;
-use TodosAPI\Repositories\IAuthRepository;
-use TodosAPI\Services\IAuthService;
+use TodosAPI\Repositories\IUserRepository;
+use TodosAPI\Services\IUserService;
 
-class AuthService implements IAuthService
+class UserService implements IUserService
 {
-    private IAuthRepository $userRepository;
+    private IUserRepository $userRepository;
 
-    public function __construct(IAuthRepository $userRepository)
+    public function __construct(IUserRepository $userRepository)
     {
         $this->userRepository = $userRepository;
     }
@@ -42,5 +42,10 @@ class AuthService implements IAuthService
         ]);
 
         return $this->userRepository->create($user);
+    }
+
+    public function getAllUsers(): array
+    {
+        return $this->userRepository->getAllUsers();
     }
 }

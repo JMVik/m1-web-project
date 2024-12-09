@@ -16,13 +16,13 @@ class TodoController {
     public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
         $todos = $this->todoService->getUserTodos($_SESSION['user']['id'] ?? null);
         $view = Twig::fromRequest($request);
-        return $view->render($response, 'todos/index.twig', ['todos' => $todos]);
+        return $view->render($response, 'modal.twig', ['todos' => $todos]);
     }
 
     public function create(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
         $data = $request->getParsedBody();
         $data['created_by'] = $_SESSION['user']['id'];
         $this->todoService->createTodo($data);
-        return $response->withHeader('Location', '/todos')->withStatus(302);
+        return $response->withHeader('Location', '/')->withStatus(302);
     }
 }
