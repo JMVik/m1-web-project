@@ -1,9 +1,29 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Welcome to Slim!</title>
-</head>
-<body>
-<h1>Hello {{ name }}</h1>
-</body>
-</html>
+{% extends "layout.twig" %}
+
+{% block content %}
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">Todo App</a>
+            <div class="navbar-nav ms-auto">
+                {% if session.user %}
+                    <span class="navbar-text me-3">Bienvenue, {{ session.user.email }}</span>
+                    <a href="/logout" class="btn btn-outline-danger">Déconnexion</a>
+                {% else %}
+                    <a href="/auth" class="btn btn-outline-primary">Connexion</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% if session.user %}
+            <h2>Vos tâches</h2>
+            <!-- Contenu des tâches à venir -->
+        {% else %}
+            <div class="text-center">
+                <h2>Bienvenue sur Todo App</h2>
+                <p>Connectez-vous pour gérer vos tâches</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
