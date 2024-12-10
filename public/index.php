@@ -84,8 +84,8 @@ $app->get('/', function (Request $request, Response $response, $args) use ($cont
         ]);
     }
 
-    $todoService = $container->get(TodosAPI\Services\ITodoService::class);
-    $userService = $container->get(TodosAPI\Services\IUserService::class);
+    $todoService = $container->get(ITodoService::class);
+    $userService = $container->get(IUserService::class);
 
     $keyword = $request->getQueryParams()['q'] ?? '';
     $assignee = $request->getQueryParams()['assignee'] ?? '';
@@ -103,7 +103,26 @@ $app->get('/', function (Request $request, Response $response, $args) use ($cont
     ]);
 });
 
-$app->get('/todos', [TodosAPI\Controllers\TodoController::class, 'index']);
-$app->post('/api/todos', [TodosAPI\Controllers\TodoController::class, 'create']);
+$app->get('/todos', [TodoController::class, 'index']);
+$app->post('/api/todos', [TodoController::class, 'create']);
+
+$app->get('/todos/{id}', function (Request $request, Response $response, $args) use ($container) {
+    if (!isset($_SESSION['user'])) {
+        return $response->withHeader('Location', '/auth')->withStatus(302);
+    }
+
+    $todoService = $container->get(ITodoService::class);
+    $todo = $todoService->getTodoById($args['id']);
+
+    if (!$todo || ($todo['assigned_to'] !== $_SESSION['user']['id'] && $todo['created_by'] !== $_SESSION['user']['id'])) {
+        return $response->withHeader('Location', '/')->withStatus(302);
+    }
+
+    $view = Twig::fromRequest($request);
+    return $view->render($response, 'todo.twig', [
+        'session' => $_SESSION,
+        'todo' => $todo
+    ]);
+});
 
 $app->run();

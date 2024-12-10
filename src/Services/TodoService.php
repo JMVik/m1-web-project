@@ -10,6 +10,11 @@ class TodoService implements ITodoService {
         $this->todoRepository = $todoRepository;
     }
 
+    public function getTodoById(int $id)
+    {
+        return $this->todoRepository->findById($id);
+    }
+
     public function getUserTodos(int $userId) {
         return $this->todoRepository->findByUser($userId);
     }

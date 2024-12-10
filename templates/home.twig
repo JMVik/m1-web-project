@@ -59,27 +59,29 @@
                 </div>
             </form>
 
-            <script src="/js/recherche.js"></script>
+            <script src="/js/recherche.js" defer></script>
 
             <div class="row mt-4">
                 {% for todo in todos %}
                     <div class="col-md-4 mb-4">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="card-title">{{ todo.title }}</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">
-                                    {% if todo.assigned_email %}
-                                        Assigné à: {{ todo.assigned_email }}
-                                    {% else %}
-                                        Non assigné
+                        <a href="/todos/{{ todo.id }}" class="text-decoration-none">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ todo.title }}</h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">
+                                        {% if todo.assigned_email %}
+                                            Assigné à: {{ todo.assigned_email }}
+                                        {% else %}
+                                            Non assigné
+                                        {% endif %}
+                                    </h6>
+                                    <p class="card-text">{{ todo.description }}</p>
+                                    {% if todo.due_date %}
+                                        <p class="card-text"><small class="text-muted">Échéance: {{ todo.due_date|date('d/m/Y H:i') }}</small></p>
                                     {% endif %}
-                                </h6>
-                                <p class="card-text">{{ todo.description }}</p>
-                                {% if todo.due_date %}
-                                    <p class="card-text"><small class="text-muted">Échéance: {{ todo.due_date|date('d/m/Y H:i') }}</small></p>
-                                {% endif %}
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 {% else %}
                     <div class="alert alert-info">
