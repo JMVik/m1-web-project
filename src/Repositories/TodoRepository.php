@@ -35,4 +35,15 @@ class TodoRepository implements ITodoRepository {
         ]);
         return $this->pdo->lastInsertId();
     }
+
+    public function findById(int $id) {
+        $stmt = $this->pdo->prepare(
+            "SELECT t.*, u.email as assigned_email 
+            FROM todos t 
+            LEFT JOIN users u ON t.assigned_to = u.id 
+            WHERE t.id = :id"
+        );
+        $stmt->execute(['id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }

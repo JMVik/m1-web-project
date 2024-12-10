@@ -98,7 +98,7 @@ $app->get('/', function (Request $request, Response $response, $args) use ($cont
     ]);
 });
 
-//$app->get('/todos', [TodosAPI\Controllers\TodoController::class, 'index']);
-$app->post('/api/addTodo', [TodosAPI\Controllers\TodoController::class, 'create']);
+$app->get('/todos', [TodosAPI\Controllers\TodoController::class, 'index']);
+$app->post('/api/todos', [TodosAPI\Controllers\TodoController::class, 'create']);
 
 $app->run();

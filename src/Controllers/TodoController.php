@@ -24,13 +24,12 @@ class TodoController {
         $data['created_by'] = $_SESSION['user']['id'];
         try {
             $todo = $this->todoService->createTodo($data);
-
+            $todo['due_date'] = $todo['due_date'] ? date('Y-m-d\TH:i', strtotime($todo['due_date'])) : null;
+            
             $response->getBody()->write(json_encode($todo));
             return $response->withHeader('Content-Type', 'application/json');
         } catch (\Exception $e) {
-            $response->getBody()->write(json_encode([
-                'error' => $e->getMessage()
-            ]));
+            $response->getBody()->write(json_encode(['error' => $e->getMessage()]));
             return $response
                 ->withHeader('Content-Type', 'application/json')
                 ->withStatus(400);
