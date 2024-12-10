@@ -13,12 +13,6 @@ class TodoController {
         $this->todoService = $todoService;
     }
 
-    public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
-        $todos = $this->todoService->getUserTodos($_SESSION['user']['id'] ?? null);
-        $view = Twig::fromRequest($request);
-        return $view->render($response, 'modal.twig', ['todos' => $todos]);
-    }
-
     public function create(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
         $data = $request->getParsedBody();
         $data['created_by'] = $_SESSION['user']['id'];
@@ -36,16 +30,19 @@ class TodoController {
         }
     }
 
-    public function list(Request $request, Response $response): Response {
-        $params = $request->getQueryParams();
-        $keyword = $params['q'] ?? '';
-        $assignee = $params['assignee'] ?? null;
-        
-        $todos = $this->todoService->searchTodos($keyword, $assignee);
-        
-        return $this->view->render($response, 'todos.twig', [
-            'todos' => $todos
+    public function show(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    {
+        $todo = $this->todoService->getTodoById($args['id']);
+
+        if (!$todo || ($todo['assigned_to'] !== $_SESSION['user']['id'] && $todo['created_by'] !== $_SESSION['user']['id'])) {
+            return $response->withHeader('Location', '/')->withStatus(302);
+        }
+
+        $view = Twig::fromRequest($request);
+        return $view->render($response, 'todo.twig', [
+            'title' => 'Tâche ' . $todo['id'] . ' - ' . $todo['title'],
+            'session' => $_SESSION,
+            'todo' => $todo
         ]);
     }
-    
 }
