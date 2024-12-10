@@ -4,6 +4,7 @@ namespace TodosAPI;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\App;
+use TodosAPI\Controllers\CommentController;
 use TodosAPI\Controllers\UserController;
 use TodosAPI\Controllers\TodoController;
 use TodosAPI\Middlewares\AuthMiddleware;
@@ -45,6 +46,8 @@ class Routes
 
             $app->post('/api/todos', [TodoController::class, 'create']);
             $app->get('/todos/{id}', [TodoController::class, 'show']);
+
+            $app->post('/api/todos/{taskId}/comments', [CommentController::class, 'create']);
         })->add(AuthMiddleware::class);
     }
 }

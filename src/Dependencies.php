@@ -3,9 +3,14 @@ namespace TodosAPI;
 
 use DI\Container;
 use PDO;
-use TodosAPI\Controllers\{TodoController, UserController};
-use TodosAPI\Services\{TodoService, UserService, ITodoService, IUserService};
-use TodosAPI\Repositories\{TodoRepository, UserRepository, ITodoRepository, IUserRepository};
+use TodosAPI\Controllers\{CommentController, TodoController, UserController};
+use TodosAPI\Services\{CommentService, ICommentService, TodoService, UserService, ITodoService, IUserService};
+use TodosAPI\Repositories\{CommentRepository,
+    ICommentRepository,
+    TodoRepository,
+    UserRepository,
+    ITodoRepository,
+    IUserRepository};
 
 class Dependencies
 {
@@ -33,6 +38,10 @@ class Dependencies
             return new TodoRepository($c->get(PDO::class));
         });
 
+        $container->set(ICommentRepository::class, function(Container $c) {
+            return new CommentRepository($c->get(PDO::class));
+        });
+
         // Configuration des services
         $container->set(IUserService::class, function(Container $c) {
             return new UserService(
@@ -46,6 +55,12 @@ class Dependencies
             );
         });
 
+        $container->set(ICommentService::class, function(Container $c) {
+            return new CommentService(
+                $c->get(ICommentRepository::class)
+            );
+        });
+
         // Configuration des contrôleurs
         $container->set(UserController::class, function(Container $c) {
             return new UserController(
@@ -56,6 +71,12 @@ class Dependencies
         $container->set(TodoController::class, function(Container $c) {
             return new TodoController(
                 $c->get(ITodoService::class)
+            );
+        });
+
+        $container->set(CommentController::class, function(Container $c) {
+            return new CommentController(
+                $c->get(ICommentService::class)
             );
         });
     }
