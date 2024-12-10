@@ -22,7 +22,18 @@ class TodoController {
     public function create(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
         $data = $request->getParsedBody();
         $data['created_by'] = $_SESSION['user']['id'];
-        $this->todoService->createTodo($data);
-        return $response->withHeader('Location', '/')->withStatus(302);
+        try {
+            $todo = $this->todoService->createTodo($data);
+
+            $response->getBody()->write(json_encode($todo));
+            return $response->withHeader('Content-Type', 'application/json');
+        } catch (\Exception $e) {
+            $response->getBody()->write(json_encode([
+                'error' => $e->getMessage()
+            ]));
+            return $response
+                ->withHeader('Content-Type', 'application/json')
+                ->withStatus(400);
+        }
     }
 }

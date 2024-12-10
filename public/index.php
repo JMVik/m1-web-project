@@ -64,6 +64,7 @@ $app->add(TwigMiddleware::create($app, $twig));
 
 $app->addErrorMiddleware(true, true, true); # Temp for development
 $app->addRoutingMiddleware();
+$app->addBodyParsingMiddleware();
 
 $app->add(function ($request, $handler) {
     session_start();
@@ -97,7 +98,7 @@ $app->get('/', function (Request $request, Response $response, $args) use ($cont
     ]);
 });
 
-$app->get('/todos', [TodosAPI\Controllers\TodoController::class, 'index']);
-$app->post('/todos', [TodosAPI\Controllers\TodoController::class, 'create']);
+//$app->get('/todos', [TodosAPI\Controllers\TodoController::class, 'index']);
+$app->post('/api/addTodo', [TodosAPI\Controllers\TodoController::class, 'create']);
 
 $app->run();

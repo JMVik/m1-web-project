@@ -5,7 +5,8 @@
         "slim/twig-view": "*",
         "php-di/php-di": "^7.0",
         "ext-pdo_mysql": "*",
-        "ext-pdo": "*"
+        "ext-pdo": "*",
+        "ext-json": "*"
     },
     "autoload": {
         "psr-4": {
