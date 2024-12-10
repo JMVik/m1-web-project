@@ -46,4 +46,26 @@ class TodoRepository implements ITodoRepository {
         $stmt->execute(['id' => $id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function search(string $keyword = '', ?string $assignee = null): array {
+        $sql = "SELECT t.*, u.email as assigned_email 
+                FROM todos t 
+                LEFT JOIN users u ON t.assigned_to = u.id 
+                WHERE 1=1";
+        $params = [];
+        
+        if (!empty($keyword)) {
+            $sql .= " AND (t.title LIKE :keyword OR t.description LIKE :keyword)";
+            $params[':keyword'] = '%' . $keyword . '%';
+        }
+        
+        if ($assignee !== null && $assignee !== '') {
+            $sql .= " AND u.email LIKE :assignee";
+            $params[':assignee'] = '%' . $assignee . '%';
+        }
+        
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

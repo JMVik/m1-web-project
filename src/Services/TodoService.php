@@ -18,4 +18,8 @@ class TodoService implements ITodoService {
         $todoId = $this->todoRepository->create($data);
         return $this->todoRepository->findById($todoId);
     }
+
+    public function searchTodos(string $keyword = '', ?string $assignee = null): array {
+        return $this->todoRepository->search($keyword, $assignee);
+    }
 }

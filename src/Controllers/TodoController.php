@@ -35,4 +35,17 @@ class TodoController {
                 ->withStatus(400);
         }
     }
+
+    public function list(Request $request, Response $response): Response {
+        $params = $request->getQueryParams();
+        $keyword = $params['q'] ?? '';
+        $assignee = $params['assignee'] ?? null;
+        
+        $todos = $this->todoService->searchTodos($keyword, $assignee);
+        
+        return $this->view->render($response, 'todos.twig', [
+            'todos' => $todos
+        ]);
+    }
+    
 }

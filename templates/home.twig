@@ -21,6 +21,46 @@
     <div class="container mt-4">
         {% if session.user %}
             <h2>Vos tâches</h2>
+
+            <form method="GET" class="mb-4" id="searchForm">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <input type="text" 
+                            name="q" 
+                            class="form-control" 
+                            placeholder="Rechercher par un mot clé"
+                            value="{{ app.request.query.get('q') }}">
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" 
+                            name="assignee" 
+                            class="form-control" 
+                            placeholder="Rechercher par utilisateur assigné"
+                            value="{{ app.request.query.get('assignee') }}">
+                    </div>
+                    <div class="col-md-2">
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary w-50" id="searchButton">
+                                <span class="normal-state">Rechercher</span>
+                                <span class="loading-state d-none">
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                </span>
+                            </button>
+                            <button type="button" class="btn btn-secondary w-50" id="resetButton">
+                                <span class="normal-state">
+                                    <i class="bi bi-x-circle"></i> Reset
+                                </span>
+                                <span class="loading-state d-none">
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <script src="/js/recherche.js"></script>
+
             <div class="row mt-4">
                 {% for todo in todos %}
                     <div class="col-md-4 mb-4">

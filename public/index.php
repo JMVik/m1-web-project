@@ -85,9 +85,14 @@ $app->get('/', function (Request $request, Response $response, $args) use ($cont
     }
 
     $todoService = $container->get(TodosAPI\Services\ITodoService::class);
-    $todos = $todoService->getUserTodos($_SESSION['user']['id']);
-
     $userService = $container->get(TodosAPI\Services\IUserService::class);
+
+    $keyword = $request->getQueryParams()['q'] ?? '';
+    $assignee = $request->getQueryParams()['assignee'] ?? '';
+    $todos = (!empty($keyword) || !empty($assignee)) 
+    ? $todoService->searchTodos($keyword, $assignee)
+    : $todoService->getUserTodos($_SESSION['user']['id']);
+
     $users = $userService->getAllUsers();
 
     $view = Twig::fromRequest($request);
