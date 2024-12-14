@@ -24,7 +24,7 @@ class CommentController
             $response->getBody()->write(json_encode($comment));
             return $response->withHeader('Content-Type', 'application/json');
         } catch (\Exception $e) {
-            $response->getBody()->write(json_encode(['error' => $e->getMessage()]));
+            $response->getBody()->write(json_encode(['error' => $e->getMessage()], JSON_UNESCAPED_UNICODE));
             return $response
                 ->withHeader('Content-Type', 'application/json')
                 ->withStatus(400);
