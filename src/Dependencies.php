@@ -12,22 +12,36 @@ use TodosAPI\Repositories\{CommentRepository,
     ITodoRepository,
     IUserRepository};
 
+use Dotenv\Dotenv;
+
+
 class Dependencies
 {
     public static function configure(Container $container): void
     {
-        $container->set(PDO::class, function() {
-            return new PDO(
-                'mysql:host=mysql;dbname=todos;charset=utf8',
-                'todos-user',
-                'todos-pwd',
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES => false
-                ]
-            );
-        });
+         // Load .env file
+         $dotenv = Dotenv::createImmutable(__DIR__ . '/../');
+         $dotenv->load();
+ 
+         // Configure PDO using environment variables
+         $container->set(PDO::class, function() {
+             $dsn = sprintf(
+                 'mysql:host=%s;dbname=%s;charset=%s',
+                 $_ENV['DB_HOST'],
+                 $_ENV['DB_NAME'],
+                 $_ENV['DB_CHARSET']
+             );
+             return new PDO(
+                 $dsn,
+                 $_ENV['DB_USER'],
+                 $_ENV['DB_PASSWORD'],
+                 [
+                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                     PDO::ATTR_EMULATE_PREPARES => false
+                 ]
+             );
+         });
 
         // Configuration des repositories
         $container->set(IUserRepository::class, function(Container $c) {

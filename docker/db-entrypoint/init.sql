@@ -23,6 +23,15 @@
 # Affichage de la table comments
 # ------------------------------------------------------------
 
+CREATE DATABASE IF NOT EXISTS todos;
+USE todos;
+
+CREATE USER 'todos.user'@'%' IDENTIFIED BY 'root';
+GRANT ALL PRIVILEGES ON todos.* TO 'todos.user'@'%';
+FLUSH PRIVILEGES;
+
+
+
 DROP TABLE IF EXISTS `comments`;
 
 CREATE TABLE `comments` (
@@ -75,7 +84,7 @@ LOCK TABLES `todos` WRITE;
 
 INSERT INTO `todos` (`id`, `created_by`, `assigned_to`, `title`, `description`, `created_at`, `due_date`)
 VALUES
-	(1,1,NULL,'Développer le premier TP','Faire la présentation de l\'architecture MVC','2019-08-11 16:32:16','2019-09-09 16:32:20');
+	(1,1,NULL,'Développer le premier TP','Faire la présentation de l''architecture MVC','2019-08-11 16:32:16','2019-09-09 16:32:20');
 
 /*!40000 ALTER TABLE `todos` ENABLE KEYS */;
 UNLOCK TABLES;
