@@ -39,4 +39,6 @@ class AuthMiddleware implements MiddlewareInterface
         // Web response for unauthorized (redirect)
         return $response->withHeader('Location', '/auth')->withStatus(302);
     }
+
+    
 }

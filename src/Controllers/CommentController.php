@@ -16,7 +16,24 @@ class CommentController
     public function create(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface {
         $data = $request->getParsedBody();
         $data['task_id'] = $args['taskId'];
-        $data['created_by'] = $_SESSION['user']['id'];
+        $data = $request->getParsedBody();
+        $path = $request->getUri()->getPath();
+
+        if (strpos($path, '/api') === 0) {
+            // Requête API : attribuer une valeur générique à 'created_by'
+            $data['created_by'] = 10;
+        } else {
+            // Requête Web : utiliser l'ID de l'utilisateur connecté
+            if (isset($_SESSION['user']['id'])) {
+                $data['created_by'] = $_SESSION['user']['id'];
+            } else {
+                // Gérer le cas où l'utilisateur n'est pas authentifié
+                $response->getBody()->write(json_encode(['error' => 'Utilisateur non authentifié']));
+                return $response
+                    ->withHeader('Content-Type', 'application/json')
+                    ->withStatus(401);
+            }
+        }
 
         try {
             $comment = $this->commentService->create($data);
