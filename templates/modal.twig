@@ -17,7 +17,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="assigned_to" class="form-label">Assigner à</label>
-                        <select class="form-select" id="assigned_to" name="assigned_to">
+                        <select class="form-select" id="assigned_to" name="assigned_to" required>
                             <option value="">Choisir un utilisateur</option>
                             {% for user in users %}
                                 <option value="{{ user.id }}">{{ user.email }}</option>
@@ -26,7 +26,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="due_date" class="form-label">Date d'échéance</label>
-                        <input type="datetime-local" class="form-control" id="due_date" name="due_date">
+                        <input type="datetime-local" class="form-control" id="due_date" name="due_date" required>
                     </div>
                 </div>
                 <div class="modal-footer">
