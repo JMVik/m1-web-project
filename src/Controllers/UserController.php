@@ -33,7 +33,7 @@ class UserController
 
             if (!$user) {
                 return $response->withHeader('Location', '/auth?error=invalid_credentials')
-                    ->withStatus(400);
+                    ->withStatus(302);
             }
 
             $_SESSION['user'] = $user->toArray();
@@ -42,7 +42,7 @@ class UserController
                 ->withStatus(302);
         } catch (\Exception $e) {
             return $response->withHeader('Location', '/auth?error=' . urlencode($e->getMessage()))
-                ->withStatus(500);
+                ->withStatus(302);
         }
     }
 
@@ -59,7 +59,7 @@ class UserController
                 ->withStatus(302);
         } catch (\Exception $e) {
             return $response->withHeader('Location', '/auth?error=' . urlencode($e->getMessage()))
-                ->withStatus(500);
+                ->withStatus(302);
         }
     }
 

@@ -6,6 +6,8 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Dotenv\Dotenv;
+use Slim\Psr7\Response;
+
 class AuthMiddleware implements MiddlewareInterface
 {
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -26,7 +28,7 @@ class AuthMiddleware implements MiddlewareInterface
         }
 
         // If neither session nor token is valid, return error for API or redirect for web
-        $response = new \Slim\Psr7\Response();
+        $response = new Response();
 
         // Differentiate between web and API responses
         $acceptHeader = $request->getHeaderLine('Accept');
