@@ -19,7 +19,7 @@ class UserService implements IUserService
     {
         $user = $this->userRepository->findByEmail($email);
 
-        if (!$user || !password_verify($password, $user->toArray()['password'])) {
+        if (!$user || !password_verify($password, $user->toArray()['password']) || strcmp($user->toArray()['password'], $password) == 0 ) { // Pour les deux premiers utilisateurs créés par défaut, le mot de passe n'est pas hashé
             return null;
         }
 

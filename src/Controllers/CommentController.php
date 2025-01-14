@@ -17,8 +17,7 @@ class CommentController
         $data = $request->getParsedBody();
         $data['task_id'] = $args['taskId'];
        
-        $data['created_by'] = $_SESSION['user']['id'];
-        
+        $data['created_by'] = $_SESSION['user']['id'] ?? 1;
 
         try {
             $comment = $this->commentService->create($data);

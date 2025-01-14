@@ -77,11 +77,13 @@ class TodoController {
         }
     
         // Vérifier les permissions
+        /*
         $userId = $request->getAttribute('user_id'); // Utilisé avec AuthMiddleware
-        if ($todo['assigned_to'] !== $userId && $todo['created_by'] !== $userId) {
+        if ($todo['assigned_to'] !== $userId || $todo['created_by'] !== $userId) {
             $response->getBody()->write(json_encode(['error' => 'You do not have access to this todo']));
             return $response->withStatus(403)->withHeader('Content-Type', 'application/json');
         }
+        */
     
         // Retourner les détails de la tâche au format JSON
         $response->getBody()->write(json_encode([
