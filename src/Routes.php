@@ -9,6 +9,7 @@ use TodosAPI\Controllers\UserController;
 use TodosAPI\Controllers\TodoController;
 use TodosAPI\Middlewares\AuthMiddleware;
 use Slim\Views\Twig;
+use TodosAPI\Middlewares\ToastMessage;
 use TodosAPI\Services\ITodoService;
 use TodosAPI\Services\IUserService;
 
@@ -40,7 +41,8 @@ class Routes
                     'title' => 'Accueil',
                     'session' => $_SESSION,
                     'todos' => $todos,
-                    'users' => $users
+                    'users' => $users,
+                    'success' => ToastMessage::get('success')
                 ]);
             });
             

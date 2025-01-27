@@ -5,6 +5,7 @@ namespace TodosAPI\Controllers;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Slim\Views\Twig;
+use TodosAPI\Middlewares\ToastMessage;
 use TodosAPI\Services\IUserService;
 
 class UserController
@@ -19,10 +20,10 @@ class UserController
     public function __invoke(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $view = Twig::fromRequest($request);
-        $queryParams = $request->getQueryParams();
         return $view->render($response, 'auth.twig', [
             'title' => 'Connexion/Inscription',
-            'error' => $queryParams['error'] ?? null
+            'error' => ToastMessage::get('error'),
+            'success' => ToastMessage::get('success')
         ]);
     }
 
@@ -34,16 +35,19 @@ class UserController
             $user = $this->authService->login($data['email'], $data['password']);
 
             if (!$user) {
-                return $response->withHeader('Location', '/auth?error=' . urlencode('Email ou mot de passe incorrect'))
+                ToastMessage::set('error', 'Email ou mot de passe incorrect');
+                return $response->withHeader('Location', '/auth')
                     ->withStatus(302);
             }
 
             $_SESSION['user'] = $user->toArray();
 
+            ToastMessage::set('success', 'Connexion réussie');
             return $response->withHeader('Location', '/')
                 ->withStatus(302);
         } catch (\Exception $e) {
-            return $response->withHeader('Location', '/auth?error=' . urlencode($e->getMessage()))
+            ToastMessage::set('error', $e->getMessage());
+            return $response->withHeader('Location', '/auth')
                 ->withStatus(302);
         }
     }
@@ -57,10 +61,12 @@ class UserController
 
             $_SESSION['user'] = $user->toArray();
 
+            ToastMessage::set('success', 'Inscription réussie');
             return $response->withHeader('Location', '/')
                 ->withStatus(302);
         } catch (\Exception $e) {
-            return $response->withHeader('Location', '/auth?error=' . urlencode($e->getMessage()))
+            ToastMessage::set('error', $e->getMessage());
+            return $response->withHeader('Location', '/auth')
                 ->withStatus(302);
         }
     }
@@ -68,7 +74,9 @@ class UserController
     public function logout(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         session_destroy();
+        session_start();
 
+        ToastMessage::set('success', 'Déconnexion réussie');
         return $response->withHeader('Location', '/auth')
             ->withStatus(302);
     }
