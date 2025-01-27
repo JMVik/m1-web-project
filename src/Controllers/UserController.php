@@ -19,8 +19,10 @@ class UserController
     public function __invoke(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $view = Twig::fromRequest($request);
+        $queryParams = $request->getQueryParams();
         return $view->render($response, 'auth.twig', [
-            'title' => 'Connexion/Inscription'
+            'title' => 'Connexion/Inscription',
+            'error' => $queryParams['error'] ?? null
         ]);
     }
 
@@ -32,7 +34,7 @@ class UserController
             $user = $this->authService->login($data['email'], $data['password']);
 
             if (!$user) {
-                return $response->withHeader('Location', '/auth?error=invalid_credentials')
+                return $response->withHeader('Location', '/auth?error=' . urlencode('Email ou mot de passe incorrect'))
                     ->withStatus(302);
             }
 
