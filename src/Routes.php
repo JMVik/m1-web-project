@@ -18,8 +18,8 @@ class Routes
     public static function register(App $app): void
     {
         $app->get('/auth', [UserController::class, '__invoke']);
-        $app->post('/login', [UserController::class, 'login']);
-        $app->post('/register', [UserController::class, 'register']);
+        $app->post('/auth/login', [UserController::class, 'login']);
+        $app->post('/auth/register', [UserController::class, 'register']);
         $app->get('/logout', [UserController::class, 'logout']);
 
         $app->group('', function ($app) {

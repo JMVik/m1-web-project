@@ -19,12 +19,7 @@ class UserController
 
     public function __invoke(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $view = Twig::fromRequest($request);
-        return $view->render($response, 'auth.twig', [
-            'title' => 'Connexion/Inscription',
-            'error' => ToastMessage::get('error'),
-            'success' => ToastMessage::get('success')
-        ]);
+        return $this->renderView($request, $response);
     }
 
     public function login(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
@@ -36,8 +31,7 @@ class UserController
 
             if (!$user) {
                 ToastMessage::set('error', 'Email ou mot de passe incorrect');
-                return $response->withHeader('Location', '/auth')
-                    ->withStatus(302);
+                return $this->renderView($request, $response, 400);
             }
 
             $_SESSION['user'] = $user->toArray();
@@ -47,8 +41,7 @@ class UserController
                 ->withStatus(302);
         } catch (\Exception $e) {
             ToastMessage::set('error', $e->getMessage());
-            return $response->withHeader('Location', '/auth')
-                ->withStatus(302);
+            return $this->renderView($request, $response, 400);
         }
     }
 
@@ -66,8 +59,7 @@ class UserController
                 ->withStatus(302);
         } catch (\Exception $e) {
             ToastMessage::set('error', $e->getMessage());
-            return $response->withHeader('Location', '/auth')
-                ->withStatus(302);
+            return $this->renderView($request, $response, 400);
         }
     }
 
@@ -79,5 +71,19 @@ class UserController
         ToastMessage::set('success', 'Déconnexion réussie');
         return $response->withHeader('Location', '/auth')
             ->withStatus(302);
+    }
+
+    private function renderView(ServerRequestInterface $request, ResponseInterface $response, int $codeStatus = 0): ResponseInterface
+    {
+        if ($codeStatus != 0)
+        {
+            $response = $response->withStatus($codeStatus);
+        }
+        $view = Twig::fromRequest($request);
+        return $view->render($response, 'auth.twig', [
+            'title' => 'Connexion/Inscription',
+            'error' => ToastMessage::get('error'),
+            'success' => ToastMessage::get('success')
+        ]);
     }
 }
