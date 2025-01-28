@@ -3,6 +3,7 @@
 namespace Tests\Controllers;
 
 use PHPUnit\Framework\TestCase;
+use Slim\Views\Twig;
 use TodosAPI\Controllers\TodoController;
 use TodosAPI\Services\ITodoService;
 use Psr\Http\Message\ServerRequestInterface;
@@ -39,8 +40,17 @@ class TodoControllerTest extends TestCase
     public function testShowTodo()
     {
         $todo = ['id' => 1, 'title' => 'Test Todo', 'assigned_to' => 1, 'created_by' => 1];
-        $mockRequest = $this->createMock(ServerRequestInterface::class);
         $_SESSION['user'] = ['id' => 1];
+
+        $mockTwig = $this->createMock(Twig::class);
+        $mockTwig->expects($this->once())
+            ->method('render')
+            ->willReturn(new Response());
+
+        $mockRequest = $this->createMock(ServerRequestInterface::class);
+        $mockRequest->method('getAttribute')
+            ->with('view')
+            ->willReturn($mockTwig);
 
         $this->mockService->method('getTodoById')->willReturn($todo);
 
