@@ -19,7 +19,7 @@ class TodoController {
 
         if (strpos($path, '/api') === 0) {
             // Requête API : attribuer une valeur générique à 'created_by'
-            $data['created_by'] = 3;
+            $data['created_by'] = 1;
         } else {
             // Requête Web : utiliser l'ID de l'utilisateur connecté
             if (isset($_SESSION['user']['id'])) {
@@ -33,8 +33,8 @@ class TodoController {
             }
         }
         try {
+            $data['due_date'] = $data['due_date'] ? date('Y-m-d\TH:i', strtotime($data['due_date'])) : null;
             $todo = $this->todoService->createTodo($data);
-            $todo['due_date'] = $todo['due_date'] ? date('Y-m-d\TH:i', strtotime($todo['due_date'])) : null;
             
             $response->getBody()->write(json_encode($todo));
             return $response->withHeader('Content-Type', 'application/json');

@@ -48,6 +48,7 @@ class Routes
             
             $app->get('/todos/{id}', [TodoController::class, 'show']);
             $app->post('/api/todos', [TodoController::class, 'create']);
+            $app->post('/web/todos', [TodoController::class, 'create']);
             $app->get('/api/todos/{id}', [TodoController::class, 'showAPI']);
             $app->post('/api/todos/{taskId}/comments', [CommentController::class, 'create']);
         })->add(AuthMiddleware::class);

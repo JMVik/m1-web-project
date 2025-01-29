@@ -76,9 +76,7 @@
                                         {% endif %}
                                     </h6>
                                     <p class="card-text">{{ todo.description }}</p>
-                                    {% if todo.due_date %}
-                                        <p class="card-text"><small class="text-muted">Échéance: {{ todo.due_date|date('d/m/Y H:i') }}</small></p>
-                                    {% endif %}
+                                    <p class="card-text"><small class="text-muted">Échéance: {{ todo.due_date ? todo.due_date|date('d/m/Y H:i') : 'Aucune' }}</small></p>
                                 </div>
                             </div>
                         </a>
