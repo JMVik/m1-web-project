@@ -1,98 +1,159 @@
 {% extends "layout.twig" %}
 
 {% block content %}
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
         <div class="container">
             <a class="navbar-brand" href="/">Todo App</a>
-            <div class="navbar-nav ms-auto">
-                {% if session.user %}
-                    <span class="navbar-text me-3">Bienvenue, {{ session.user.email }}</span>
-                    <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#addTodoModal">
-                        Nouvelle tâche
-                    </button>
-                    <a href="/logout" class="btn btn-outline-danger">Déconnexion</a>
-                {% else %}
-                    <a href="/auth" class="btn btn-outline-primary">Connexion</a>
-                {% endif %}
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="navbar-nav ms-auto">
+                    {% if session.user %}
+                        <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-2">
+                            <span class="navbar-text">{{ session.user.email }}</span>
+                            <button type="button" class="btn btn-primary me-lg-2" data-bs-toggle="modal" data-bs-target="#addTodoModal">
+                                <i class="bi bi-plus-circle"></i>
+                                <span class="d-none d-sm-inline ms-1">Nouvelle tâche</span>
+                            </button>
+                            <a href="/logout" class="btn btn-outline-danger">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="d-none d-sm-inline ms-1">Déconnexion</span>
+                            </a>
+                        </div>
+                    {% else %}
+                        <a href="/auth" class="btn btn-outline-primary">Connexion</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-4">
+    <div class="container py-4">
         {% if session.user %}
-            <h2>Vos tâches</h2>
-
-            <form method="GET" class="mb-4" id="searchForm">
-                <div class="row g-3">
-                    <div class="col-md-5">
-                        <input type="text" 
-                            name="q" 
-                            class="form-control" 
-                            placeholder="Rechercher par un mot clé"
-                            value="{{ app.request.query.get('q') }}">
-                    </div>
-                    <div class="col-md-5">
-                        <input type="text" 
-                            name="assignee" 
-                            class="form-control" 
-                            placeholder="Rechercher par utilisateur assigné"
-                            value="{{ app.request.query.get('assignee') }}">
-                    </div>
-                    <div class="col-md-2">
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary w-50" id="searchButton">
-                                <span class="normal-state">Rechercher</span>
-                                <span class="loading-state d-none">
-                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                </span>
-                            </button>
-                            <button type="button" class="btn btn-secondary w-50" id="resetButton">
-                                <span class="normal-state">
-                                    <i class="bi bi-x-circle"></i> Reset
-                                </span>
-                                <span class="loading-state d-none">
-                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
+            <div class="row mb-4">
+                <div class="col">
+                    <h2 class="h3">Vos tâches</h2>
                 </div>
-            </form>
+            </div>
 
-            <script src="/js/recherche.js" defer></script>
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <form method="GET" class="card" id="searchForm">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-5">
+                                    <div class="form-floating">
+                                        <input type="text" 
+                                            class="form-control" 
+                                            id="searchKeyword"
+                                            name="q" 
+                                            placeholder="Rechercher"
+                                            value="{{ app.request.query.get('q') }}">
+                                        <label for="searchKeyword">Rechercher par mot clé</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-5">
+                                    <div class="form-floating">
+                                        <input type="text" 
+                                            class="form-control" 
+                                            id="searchAssignee"
+                                            name="assignee" 
+                                            placeholder="Utilisateur"
+                                            value="{{ app.request.query.get('assignee') }}">
+                                        <label for="searchAssignee">Rechercher par utilisateur</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-2">
+                                    <div class="d-flex gap-2 h-100">
+                                        <button type="submit" class="btn btn-primary flex-grow-1" id="searchButton">
+                                            <span class="normal-state">
+                                                <i class="bi bi-search"></i>
+                                                <span class="d-none d-sm-inline ms-1">Rechercher</span>
+                                            </span>
+                                            <span class="loading-state d-none">
+                                                <span class="spinner-border spinner-border-sm"></span>
+                                            </span>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" id="resetButton">
+                                            <i class="bi bi-x-circle"></i>
+                                            <span class="d-none d-sm-inline ms-1">Reset</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
 
-            <div class="row mt-4">
+            <div class="row g-4">
                 {% for todo in todos %}
-                    <div class="col-md-4 mb-4">
+                    <div class="col-12 col-sm-6 col-lg-4">
                         <a href="/todos/{{ todo.id }}" class="text-decoration-none">
-                            <div class="card">
+                            <div class="card h-100 hover-shadow">
                                 <div class="card-body">
-                                    <h5 class="card-title">{{ todo.title }}</h5>
-                                    <h6 class="card-subtitle mb-2 text-muted">
-                                        {% if todo.assigned_email %}
-                                            Assigné à: {{ todo.assigned_email }}
-                                        {% else %}
-                                            Non assigné
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title text-truncate mb-0">{{ todo.title }}</h5>
+                                        {% if todo.due_date %}
+                                            <span class="badge bg-info text-dark ms-2">
+                                                {{ todo.due_date|date('d/m/Y') }}
+                                            </span>
                                         {% endif %}
-                                    </h6>
-                                    <p class="card-text">{{ todo.description }}</p>
-                                    <p class="card-text"><small class="text-muted">Échéance: {{ todo.due_date ? todo.due_date|date('d/m/Y H:i') : 'Aucune' }}</small></p>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <span class="badge bg-secondary">
+                                            {% if todo.assigned_email %}
+                                                <i class="bi bi-person-fill"></i> {{ todo.assigned_email }}
+                                            {% else %}
+                                                <i class="bi bi-person"></i> Non assigné
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    
+                                    <p class="card-text text-truncate-2 text-body">
+                                        {{ todo.description }}
+                                    </p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center text-muted small">
+                                        <span>
+                                            <i class="bi bi-clock"></i>
+                                            {{ todo.due_date ? todo.due_date|date('H:i') : 'Pas d\'échéance' }}
+                                        </span>
+                                        <span class="badge bg-light text-dark">
+                                            Créé le {{ todo.created_at|date('d/m/Y') }}
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                         </a>
                     </div>
                 {% else %}
-                    <div class="alert alert-info">
-                        Aucune tâche pour le moment.
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Aucune tâche pour le moment.
+                        </div>
                     </div>
                 {% endfor %}
             </div>
+
             {% include 'modal.twig' %}
         {% else %}
-            <div class="text-center">
-                <h2>Bienvenue sur Todo App</h2>
-                <p>Connectez-vous pour gérer vos tâches</p>
+            <div class="row min-vh-100 align-items-center">
+                <div class="col-12 text-center">
+                    <i class="bi bi-check-circle display-1 text-primary mb-4"></i>
+                    <h2 class="display-4">Bienvenue sur Todo App</h2>
+                    <p class="lead text-muted mb-4">Gérez vos tâches facilement et efficacement</p>
+                    <a href="/auth" class="btn btn-primary btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        Commencer
+                    </a>
+                </div>
             </div>
         {% endif %}
     </div>
+
+    <script src="/js/recherche.js" defer></script>
 {% endblock %}
