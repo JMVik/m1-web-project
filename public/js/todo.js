@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.disabled = true;
         cancelBtn.disabled = true;
         submitBtn.querySelector('.spinner-border').classList.remove('d-none');
-        submitBtn.querySelector('.btn-text').textContent = 'Création en cours...';
+        submitBtn.querySelector('.btn-text').textContent = 'Ajout en cours...';
         
         const formData = new FormData(todoForm);
         const formDataObject = {};

@@ -3,7 +3,7 @@
 {% block content %}
     <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="/">Todo App</a>
+            <a class="navbar-brand" href="/">JMHBE - Gestionnaire de tâches</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -48,7 +48,7 @@
                                             id="searchKeyword"
                                             name="q" 
                                             placeholder="Rechercher"
-                                            value="{{ app.request.query.get('q') }}">
+                                            value="{{ searchKeywordQuery }}">
                                         <label for="searchKeyword">Rechercher par mot clé</label>
                                     </div>
 
@@ -58,7 +58,7 @@
                                             id="searchAssignee"
                                             name="assignee" 
                                             placeholder="Utilisateur"
-                                            value="{{ app.request.query.get('assignee') }}">
+                                            value="{{ searchAssigneeQuery }}">
                                         <label for="searchAssignee">Rechercher par utilisateur</label>
                                     </div>
 
@@ -66,15 +66,20 @@
                                         <button type="submit" class="btn btn-primary flex-grow-1" id="searchButton">
                                             <span class="normal-state">
                                                 <i class="bi bi-search"></i>
-                                                <span class="d-none d-sm-inline ms-1">Rechercher</span>
                                             </span>
                                             <span class="loading-state d-none">
                                                 <span class="spinner-border spinner-border-sm"></span>
                                             </span>
+                                            <span class="d-none d-sm-inline ms-1">Rechercher</span>
                                         </button>
                                         <button type="button" class="btn btn-outline-secondary" id="resetButton">
-                                            <i class="bi bi-x-circle"></i>
-                                            <span class="d-none d-sm-inline ms-1">Reset</span>
+                                            <span class="normal-state">
+                                                <i class="bi bi-x-circle"></i>
+                                            </span>
+                                            <span class="loading-state d-none">
+                                                <span class="spinner-border spinner-border-sm"></span>
+                                            </span>
+                                            <span class="d-none d-sm-inline ms-1">Réinitialiser</span>
                                         </button>
                                     </div>
                             </div>

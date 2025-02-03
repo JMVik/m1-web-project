@@ -42,7 +42,9 @@ class Routes
                     'session' => $_SESSION,
                     'todos' => $todos,
                     'users' => $users,
-                    'success' => ToastMessage::get('success')
+                    'success' => ToastMessage::get('success'),
+                    'searchKeywordQuery' => $keyword,
+                    'searchAssigneeQuery' => $assignee
                 ]);
             });
             
