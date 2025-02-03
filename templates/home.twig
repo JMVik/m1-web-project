@@ -87,7 +87,7 @@
                 </div>
             </div>
 
-            <div class="row g-4">
+            <div id="todos-list" class="row g-4">
                 {% for todo in todos %}
                     <div class="col-12 col-sm-6 col-lg-4">
                         <a href="/todos/{{ todo.id }}" class="text-decoration-none">
@@ -96,8 +96,20 @@
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title text-truncate mb-0">{{ todo.title }}</h5>
                                         {% if todo.due_date %}
-                                            <span class="badge bg-info text-dark ms-2">
+                                            {% set today = "now"|date("Y-m-d") %}
+                                            {% set dueDate = todo.due_date|date("Y-m-d") %}
+                                            {% set badgeClass = 'bg-info text-dark' %}
+                                            {% if dueDate < today %}
+                                                {% set badgeClass = 'bg-danger text-white' %}
+                                            {% endif %}
+                                            <span class="badge {{ badgeClass }} ms-2">
+                                                <i class="bi bi-clock"></i>
                                                 {{ todo.due_date|date('d/m/Y') }}
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary text-white ms-2">
+                                                <i class="bi bi-clock"></i>
+                                                Pas d'échéance
                                             </span>
                                         {% endif %}
                                     </div>
@@ -117,11 +129,7 @@
                                     </p>
                                     
                                     <div class="d-flex justify-content-between align-items-center text-muted small">
-                                        <span>
-                                            <i class="bi bi-clock"></i>
-                                            {{ todo.due_date ? todo.due_date|date('H:i') : 'Pas d\'échéance' }}
-                                        </span>
-                                        <span class="badge bg-light text-dark">
+                                        <span class="">
                                             Créé le {{ todo.created_at|date('d/m/Y') }}
                                         </span>
                                     </div>

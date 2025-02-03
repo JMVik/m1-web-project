@@ -30,28 +30,32 @@ document.addEventListener('DOMContentLoaded', function() {
             method: 'POST',
             data: formDataObject,
             success: function(todo) {
-                const todoList = $('.row.mt-4');
+                const todoList = $('#todos-list');
                 const todoHtml = `
-                    <div class="col-md-4 mb-4">
+                    <div class="col-12 col-sm-6 col-lg-4">
                         <a href="/todos/${todo.id}" class="text-decoration-none">
-                            <div class="card">
+                            <div class="card h-100 hover-shadow">
                                 <div class="card-body">
-                                    <h5 class="card-title">${todo.title}</h5>
-                                    <h6 class="card-subtitle mb-2 text-muted">
-                                        ${todo.assigned_email ? 'Assigné à: ' + todo.assigned_email : 'Non assigné'}
-                                    </h6>
-                                    <p class="card-text">${todo.description}</p>
-                                    <p class="card-text">
-                                        <small class="text-muted">Échéance: ${ todo.due_date ? new Date(todo.due_date).toLocaleString('fr-FR', {
-                                            year: 'numeric',
-                                            month: '2-digit',
-                                            day: '2-digit',
-                                            hour: '2-digit',
-                                            minute: '2-digit',
-                                            hour12: false
-                                        }) : 'Aucune' }
-                                        </small>
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title text-truncate mb-0">${todo.title}</h5>
+                                        ${getDueDateBadge(todo.due_date)}
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <span class="badge bg-secondary">
+                                            ${getAssignedBadge(todo.assigned_email)}
+                                        </span>
+                                    </div>
+                                    
+                                    <p class="card-text text-truncate-2 text-body">
+                                        ${todo.description}
                                     </p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center text-muted small">
+                                        <span class="">
+                                            Créé le ${new Date(todo.created_at).toLocaleDateString('fr-FR')}
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                         </a>
@@ -108,3 +112,32 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+function getDueDateBadge(dueDate) {
+    if (!dueDate) {
+        return `
+            <span class="badge bg-secondary text-white ms-2">
+                <i class="bi bi-clock"></i>
+                Pas d'échéance
+            </span>
+        `;
+    }
+
+    const today = new Date().toISOString().split('T')[0];
+    const dueDateFormatted = new Date(dueDate).toISOString().split('T')[0];
+    const badgeClass = dueDateFormatted < today ? 'bg-danger text-white' : 'bg-info text-dark';
+
+    return `
+        <span class="badge ${badgeClass} ms-2">
+            <i class="bi bi-clock"></i>
+            ${new Date(dueDate).toLocaleDateString('fr-FR')}
+        </span>
+    `;
+}
+
+function getAssignedBadge(assignedEmail) {
+    if (!assignedEmail) {
+        return '<i class="bi bi-person"></i> Non assigné';
+    }
+    return `<i class="bi bi-person-fill"></i> ${assignedEmail}`;
+}
