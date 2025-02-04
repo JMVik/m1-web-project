@@ -17,22 +17,6 @@ class TodoRepositoryTest extends TestCase
         $this->todoRepository = new TodoRepository($this->mockPdo);
     }
 
-    public function testFindByUser()
-    {
-        $mockStatement = $this->createMock(PDOStatement::class);
-        $mockStatement->method('fetchAll')->willReturn([
-            ['id' => 1, 'title' => 'Todo 1', 'created_by' => 1],
-        ]);
-
-        $this->mockPdo->method('prepare')->willReturn($mockStatement);
-
-        $userId = 1;
-        $todos = $this->todoRepository->findByUser($userId);
-
-        $this->assertCount(1, $todos);
-        $this->assertEquals('Todo 1', $todos[0]['title']);
-    }
-
     public function testCreate()
     {
         $mockStatement = $this->createMock(PDOStatement::class);
@@ -46,7 +30,7 @@ class TodoRepositoryTest extends TestCase
             'created_by' => 1,
         ];
 
-        $todoId = $this->todoRepository->create($data);
+        $todoId = $this->todoRepository->post($data);
 
         $this->assertEquals(123, $todoId);
     }

@@ -17,7 +17,7 @@ class CommentService implements ICommentService
             throw new \Exception('Le commentaire ne peut pas être vide');
         }
 
-        $commentId = $this->commentRepository->create($data);
-        return $this->commentRepository->findById($commentId);
+        $commentId = $this->commentRepository->post($data);
+        return $this->commentRepository->get($commentId);
     }
 }

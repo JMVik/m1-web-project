@@ -26,8 +26,8 @@ class CommentServiceTest extends TestCase
         ];
 
         // Mock the repository behavior
-        $this->mockRepository->method('create')->willReturn(123);
-        $this->mockRepository->method('findById')->willReturn(array_merge($data, ['id' => 123]));
+        $this->mockRepository->method('post')->willReturn(123);
+        $this->mockRepository->method('get')->willReturn(array_merge($data, ['id' => 123]));
 
         $result = $this->commentService->post($data);
 

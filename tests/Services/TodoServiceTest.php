@@ -34,7 +34,7 @@ class TodoServiceTest extends TestCase
             'created_by' => 1,
         ];
 
-        $this->mockRepository->method('create')->willReturn(123);
+        $this->mockRepository->method('post')->willReturn(123);
         $this->mockRepository->method('findById')->willReturn(array_merge(['id' => 123], $data));
 
         $todo = $this->todoService->createTodo($data);
