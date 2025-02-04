@@ -31,7 +31,7 @@ class TodoControllerTest extends TestCase
         $mockResponse = new Response();
         $this->mockService->method('createTodo')->willReturn(['id' => 1, 'title' => 'New Todo']);
 
-        $response = $this->todoController->create($mockRequest, $mockResponse);
+        $response = $this->todoController->post($mockRequest, $mockResponse);
 
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertStringContainsString('New Todo', (string)$response->getBody());
@@ -57,7 +57,7 @@ class TodoControllerTest extends TestCase
         $mockResponse = $this->createMock(ResponseInterface::class);
         $mockResponse->method('withHeader')->willReturnSelf();
 
-        $response = $this->todoController->show($mockRequest, $mockResponse, ['id' => 1]);
+        $response = $this->todoController->get($mockRequest, $mockResponse, ['id' => 1]);
 
         $this->assertEquals(200, $response->getStatusCode());
     }

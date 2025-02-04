@@ -26,32 +26,27 @@ class Routes
             $app->get('/', function (Request $request, Response $response) use ($app) {
                 $container = $app->getContainer();
                 $todoService = $container->get(ITodoService::class);
-                $userService = $container->get(IUserService::class);
 
                 $keyword = $request->getQueryParams()['q'] ?? '';
                 $assignee = $request->getQueryParams()['assignee'] ?? '';
-                $todos = (!empty($keyword) || !empty($assignee))
-                    ? $todoService->searchTodos($keyword, $assignee)
-                    : $todoService->getUserTodos($_SESSION['user']['id']);
-
-                $users = $userService->getAllUsers();
+                $todos = $todoService->searchTodos($keyword, $assignee);
 
                 $view = Twig::fromRequest($request);
                 return $view->render($response, 'home.twig', [
                     'title' => 'Accueil',
                     'session' => $_SESSION,
                     'todos' => $todos,
-                    'users' => $users,
                     'success' => ToastMessage::get('success'),
                     'searchKeywordQuery' => $keyword,
                     'searchAssigneeQuery' => $assignee
                 ]);
             });
             
-            $app->get('/todos/{id}', [TodoController::class, 'show']);
-            $app->post('/api/todos', [TodoController::class, 'create']);
-            $app->post('/web/todos', [TodoController::class, 'create']);
-            $app->get('/api/todos/{id}', [TodoController::class, 'showAPI']);
+            $app->post('/api/todos', [TodoController::class, 'post']);
+            $app->post('/web/todos', [TodoController::class, 'post']);
+            $app->get('api/todos', [TodoController::class, 'getAll']);
+            $app->get('/todos/{id}', [TodoController::class, 'get']);
+            $app->get('/api/todos/{id}', [TodoController::class, 'get']);
             $app->post('/api/todos/{taskId}/comments', [CommentController::class, 'create']);
         })->add(AuthMiddleware::class);
     }

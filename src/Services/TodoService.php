@@ -15,16 +15,12 @@ class TodoService implements ITodoService {
         return $this->todoRepository->findById($id);
     }
 
-    public function getUserTodos(int $userId) {
-        return $this->todoRepository->findByUser($userId);
-    }
-
     public function createTodo(array $data) {
         $todoId = $this->todoRepository->create($data);
         return $this->todoRepository->findById($todoId);
     }
 
-    public function searchTodos(string $keyword = '', ?string $assignee = null): array {
+    public function searchTodos(string $keyword = '', string $assignee = ''): array {
         return $this->todoRepository->search($keyword, $assignee);
     }
 }
