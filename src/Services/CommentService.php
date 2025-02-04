@@ -12,7 +12,7 @@ class CommentService implements ICommentService
         $this->commentRepository = $commentRepository;
     }
 
-    public function create(array $data): array {
+    public function post(array $data): array {
         if (empty($data['comment'])) {
             throw new \Exception('Le commentaire ne peut pas être vide');
         }

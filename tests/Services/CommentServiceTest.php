@@ -29,7 +29,7 @@ class CommentServiceTest extends TestCase
         $this->mockRepository->method('create')->willReturn(123);
         $this->mockRepository->method('findById')->willReturn(array_merge($data, ['id' => 123]));
 
-        $result = $this->commentService->create($data);
+        $result = $this->commentService->post($data);
 
         $this->assertEquals(123, $result['id']);
         $this->assertEquals('This is a valid comment', $result['comment']);
@@ -46,6 +46,6 @@ class CommentServiceTest extends TestCase
             'comment' => '',
         ];
 
-        $this->commentService->create($data);
+        $this->commentService->post($data);
     }
 }

@@ -13,14 +13,14 @@ class CommentController
         $this->commentService = $commentService;
     }
 
-    public function create(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface {
+    public function post(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface {
         $data = $request->getParsedBody();
         $data['task_id'] = $args['taskId'];
        
         $data['created_by'] = $_SESSION['user']['id'] ?? 1;
 
         try {
-            $comment = $this->commentService->create($data);
+            $comment = $this->commentService->post($data);
 
             $response->getBody()->write(json_encode($comment));
             return $response->withHeader('Content-Type', 'application/json');
