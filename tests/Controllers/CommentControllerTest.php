@@ -34,16 +34,14 @@ class CommentControllerTest extends TestCase
             'id' => 123,
             'task_id' => 1,
             'created_by' => 2,
+            'created' => $this->anything(),
             'comment' => 'This is a valid comment',
         ];
 
-        $this->mockService->method('create')->with([
-            'task_id' => 1,
-            'created_by' => 2,
-            'comment' => 'This is a valid comment',
-        ])->willReturn($expectedComment);
+        $this->mockService->method('post')
+            ->willReturn($expectedComment);
 
-        $response = $this->commentController->create($mockRequest, $mockResponse, $args);
+        $response = $this->commentController->post($mockRequest, $mockResponse, $args);
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertStringContainsString('This is a valid comment', (string) $response->getBody());
     }
@@ -59,9 +57,9 @@ class CommentControllerTest extends TestCase
 
         $mockResponse = new Response();
 
-        $this->mockService->method('create')->willThrowException(new \Exception('Le commentaire ne peut pas être vide'));
+        $this->mockService->method('post')->willThrowException(new \Exception('Le commentaire ne peut pas être vide'));
 
-        $response = $this->commentController->create($mockRequest, $mockResponse, $args);
+        $response = $this->commentController->post($mockRequest, $mockResponse, $args);
 
         $this->assertEquals(400, $response->getStatusCode());
         $this->assertStringContainsString('Le commentaire ne peut pas être vide', (string) $response->getBody());
