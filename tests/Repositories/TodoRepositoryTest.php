@@ -30,7 +30,7 @@ class TodoRepositoryTest extends TestCase
             'created_by' => 1,
         ];
 
-        $todoId = $this->todoRepository->post($data);
+        $todoId = $this->todoRepository->add($data);
 
         $this->assertEquals(123, $todoId);
     }

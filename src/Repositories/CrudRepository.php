@@ -15,7 +15,7 @@ class CrudRepository implements ICrudRepository
         $this->db = $db;
     }
 
-    public function post(array $data): int
+    public function add(array $data): int
     {
         $columns = implode(', ', array_keys($data));
         $values = ':' . implode(', :', array_keys($data));

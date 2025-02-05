@@ -16,7 +16,7 @@ class TodoService implements ITodoService {
     }
 
     public function createTodo(array $data) {
-        $todoId = $this->todoRepository->post($data);
+        $todoId = $this->todoRepository->add($data);
         return $this->todoRepository->findById($todoId);
     }
 

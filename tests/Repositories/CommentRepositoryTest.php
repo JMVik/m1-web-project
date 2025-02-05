@@ -40,7 +40,7 @@ class CommentRepositoryTest extends TestCase
         // Fix: Return a string instead of an int to match the declared type
         $this->mockPdo->method('lastInsertId')->willReturn('123');
 
-        $result = $this->commentRepository->post($data);
+        $result = $this->commentRepository->add($data);
 
         // Ensure the returned value is cast back to int in your repository code
         $this->assertEquals(123, $result);
