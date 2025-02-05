@@ -11,7 +11,6 @@ use TodosAPI\Middlewares\AuthMiddleware;
 use Slim\Views\Twig;
 use TodosAPI\Middlewares\ToastMessage;
 use TodosAPI\Services\ITodoService;
-use TodosAPI\Services\IUserService;
 
 class Routes
 {
