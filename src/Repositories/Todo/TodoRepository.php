@@ -1,7 +1,8 @@
 <?php
-namespace TodosAPI\Repositories;
+namespace TodosAPI\Repositories\Todo;
 
 use PDO;
+use TodosAPI\Repositories\CrudRepository;
 
 class TodoRepository extends CrudRepository implements ITodoRepository {
     protected string $table = 'todos';

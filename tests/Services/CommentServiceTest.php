@@ -2,8 +2,8 @@
 namespace Tests\Services;
 
 use PHPUnit\Framework\TestCase;
+use TodosAPI\Repositories\Comment\ICommentRepository;
 use TodosAPI\Services\CommentService;
-use TodosAPI\Repositories\ICommentRepository;
 
 class CommentServiceTest extends TestCase
 {

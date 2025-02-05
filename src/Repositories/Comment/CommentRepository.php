@@ -1,7 +1,8 @@
 <?php
-namespace TodosAPI\Repositories;
+namespace TodosAPI\Repositories\Comment;
 
 use PDO;
+use TodosAPI\Repositories\CrudRepository;
 
 class CommentRepository extends CrudRepository implements ICommentRepository {
     protected string $table = 'comments';

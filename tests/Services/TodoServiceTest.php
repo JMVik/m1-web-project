@@ -2,8 +2,8 @@
 namespace Tests\Services;
 
 use PHPUnit\Framework\TestCase;
+use TodosAPI\Repositories\Todo\ITodoRepository;
 use TodosAPI\Services\TodoService;
-use TodosAPI\Repositories\ITodoRepository;
 
 class TodoServiceTest extends TestCase
 {

@@ -1,5 +1,7 @@
 <?php
-namespace TodosAPI\Repositories;
+namespace TodosAPI\Repositories\Todo;
+
+use TodosAPI\Repositories\ICrudRepository;
 
 interface ITodoRepository extends ICrudRepository {
     public function findById(int $id): ?array;

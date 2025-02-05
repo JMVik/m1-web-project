@@ -1,5 +1,5 @@
 <?php
-namespace TodosAPI\Repositories;
+namespace TodosAPI\Repositories\User;
 
 use TodosAPI\Models\User;
 

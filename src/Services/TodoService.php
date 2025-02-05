@@ -1,7 +1,7 @@
 <?php
 namespace TodosAPI\Services;
 
-use TodosAPI\Repositories\ITodoRepository;
+use TodosAPI\Repositories\Todo\ITodoRepository;
 
 class TodoService implements ITodoService {
     private ITodoRepository $todoRepository;

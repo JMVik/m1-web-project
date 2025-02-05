@@ -2,7 +2,7 @@
 
 namespace TodosAPI\Services;
 
-use TodosAPI\Repositories\ICommentRepository;
+use TodosAPI\Repositories\Comment\ICommentRepository;
 
 class CommentService implements ICommentService
 {

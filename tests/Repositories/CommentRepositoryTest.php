@@ -1,9 +1,9 @@
 <?php
 namespace Tests\Repositories;
 
-use PHPUnit\Framework\TestCase;
-use TodosAPI\Repositories\CommentRepository;
 use PDO;
+use PHPUnit\Framework\TestCase;
+use TodosAPI\Repositories\Comment\CommentRepository;
 
 class CommentRepositoryTest extends TestCase
 {

@@ -1,10 +1,10 @@
 <?php
 namespace Tests\Repositories;
 
-use PHPUnit\Framework\TestCase;
-use TodosAPI\Repositories\TodoRepository;
 use PDO;
 use PDOStatement;
+use PHPUnit\Framework\TestCase;
+use TodosAPI\Repositories\Todo\TodoRepository;
 
 class TodoRepositoryTest extends TestCase
 {
