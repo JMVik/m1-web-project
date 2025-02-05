@@ -4,6 +4,7 @@ namespace TodosAPI\Controllers;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Slim\Views\Twig;
+use TodosAPI\Middlewares\ToastMessage;
 use TodosAPI\Services\ITodoService;
 
 class TodoController {
@@ -13,7 +14,7 @@ class TodoController {
         $this->todoService = $todoService;
     }
 
-    public function create(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
+    public function post(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
         $data = $request->getParsedBody();
         $path = $request->getUri()->getPath();
 
@@ -46,55 +47,57 @@ class TodoController {
         }
     }
 
-    public function show(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
-    {
-        $todo = $this->todoService->getTodoById($args['id']);
+    public function getAll(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
+        $keyword = $request->getQueryParams()['q'] ?? '';
+        $assignee = $request->getQueryParams()['assignee'] ?? '';
+        $todos = $this->todoService->searchTodos($keyword, $assignee);
 
-        if (!$todo || ($todo['assigned_to'] !== $_SESSION['user']['id'] && $todo['created_by'] !== $_SESSION['user']['id'])) {
-            return $response->withHeader('Location', '/')->withStatus(302);
-        }
-
-        $view = Twig::fromRequest($request);
-        return $view->render($response, 'todo.twig', [
-            'title' => 'Tâche ' . $todo['id'] . ' - ' . $todo['title'],
-            'session' => $_SESSION,
-            'todo' => $todo
-        ]);
-    }
-
-    public function showAPI(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
-    {
-        // Récupérer l'ID de la tâche
-        $todoId = $args['id'];
-    
-        // Récupérer la tâche via le service
-        $todo = $this->todoService->getTodoById($todoId);
-    
-        // Vérifier si la tâche existe
-        if (!$todo) {
-            $response->getBody()->write(json_encode(['error' => 'Todo not found']));
-            return $response->withStatus(404)->withHeader('Content-Type', 'application/json');
-        }
-    
-        // Vérifier les permissions
-        /*
-        $userId = $request->getAttribute('user_id'); // Utilisé avec AuthMiddleware
-        if ($todo['assigned_to'] !== $userId || $todo['created_by'] !== $userId) {
-            $response->getBody()->write(json_encode(['error' => 'You do not have access to this todo']));
-            return $response->withStatus(403)->withHeader('Content-Type', 'application/json');
-        }
-        */
-    
-        // Retourner les détails de la tâche au format JSON
-        $response->getBody()->write(json_encode([
-            'id' => $todo['id'],
-            'title' => $todo['title'],
-            'description' => $todo['description'],
-            'due_date' => $todo['due_date'],
-            'created_by' => $todo['created_by'],
-            'assigned_to' => $todo['assigned_to'],
-        ]));
+        $response->getBody()->write(json_encode(['todos' => $todos]));
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
 
+    public function get(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    {
+        $path = $request->getUri()->getPath();
+
+        $todo = $this->todoService->getTodoById($args['id']);
+
+        if (strpos($path, '/api') === 0){
+            if (!$todo) {
+                $response->getBody()->write(json_encode(['error' => 'Tâche non trouvée.']));
+                return $response->withStatus(404)->withHeader('Content-Type', 'application/json');
+            }
+
+            $response->getBody()->write(json_encode([
+                'id' => $todo['id'],
+                'title' => $todo['title'],
+                'description' => $todo['description'],
+                'due_date' => $todo['due_date'],
+                'created_by' => $todo['created_by'],
+                'assigned_to' => $todo['assigned_to'],
+            ]));
+            return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+        } else {
+            if (!$todo) {
+                ToastMessage::set('error', 'Tâche non trouvée.');
+                return $response->withHeader('Location', '/')->withStatus(302);
+            }
+            return $this->renderView($request, $response, $todo, 200);
+        }
+    }
+
+    private function renderView(ServerRequestInterface $request, ResponseInterface $response, array $args, int $codeStatus = 0): ResponseInterface {
+        if ($codeStatus != 0)
+        {
+            $response = $response->withStatus($codeStatus);
+        }
+        $view = Twig::fromRequest($request);
+        return $view->render($response, 'todo.twig', [
+            'title' => 'Tâche ' . $args['id'] . ' - ' . $args['title'],
+            'session' => $_SESSION,
+            'todo' => $args,
+            'error' => ToastMessage::get('error'),
+            'success' => ToastMessage::get('success')
+        ]);
+    }
 }

@@ -3,8 +3,7 @@ namespace TodosAPI\Services;
 
 use Exception;
 use TodosAPI\Models\User;
-use TodosAPI\Repositories\IUserRepository;
-use TodosAPI\Services\IUserService;
+use TodosAPI\Repositories\User\IUserRepository;
 
 class UserService implements IUserService
 {

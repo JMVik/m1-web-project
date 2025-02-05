@@ -2,8 +2,8 @@
 namespace Tests\Services;
 
 use PHPUnit\Framework\TestCase;
+use TodosAPI\Repositories\Todo\ITodoRepository;
 use TodosAPI\Services\TodoService;
-use TodosAPI\Repositories\ITodoRepository;
 
 class TodoServiceTest extends TestCase
 {
@@ -34,7 +34,7 @@ class TodoServiceTest extends TestCase
             'created_by' => 1,
         ];
 
-        $this->mockRepository->method('create')->willReturn(123);
+        $this->mockRepository->method('add')->willReturn(123);
         $this->mockRepository->method('findById')->willReturn(array_merge(['id' => 123], $data));
 
         $todo = $this->todoService->createTodo($data);

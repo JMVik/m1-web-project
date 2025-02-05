@@ -1,5 +1,5 @@
 <div class="modal fade" id="addTodoModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Nouvelle tâche</h5>
@@ -29,11 +29,11 @@
                         <input type="datetime-local" class="form-control" id="due_date" name="due_date">
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="cancelBtn">Annuler</button>
-                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                <div class="modal-footer flex-wrap">
+                    <button type="button" class="btn btn-secondary w-100 order-2 order-sm-1" data-bs-dismiss="modal" id="cancelBtn">Annuler</button>
+                    <button type="submit" class="btn btn-primary w-100 w-sm-auto order-1 order-sm-2" id="submitBtn">
                         <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                        <span class="btn-text">Créer</span>
+                        <span class="btn-text">Ajouter</span>
                     </button>
                 </div>
             </form>

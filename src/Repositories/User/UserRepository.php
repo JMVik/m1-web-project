@@ -1,9 +1,8 @@
 <?php
-namespace TodosAPI\Repositories;
+namespace TodosAPI\Repositories\User;
 
 use PDO;
 use TodosAPI\Models\User;
-use TodosAPI\Repositories\IUserRepository;
 
 class UserRepository implements IUserRepository
 {

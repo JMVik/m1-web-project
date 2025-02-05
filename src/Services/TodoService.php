@@ -1,7 +1,7 @@
 <?php
 namespace TodosAPI\Services;
 
-use TodosAPI\Repositories\ITodoRepository;
+use TodosAPI\Repositories\Todo\ITodoRepository;
 
 class TodoService implements ITodoService {
     private ITodoRepository $todoRepository;
@@ -15,16 +15,12 @@ class TodoService implements ITodoService {
         return $this->todoRepository->findById($id);
     }
 
-    public function getUserTodos(int $userId) {
-        return $this->todoRepository->findByUser($userId);
-    }
-
     public function createTodo(array $data) {
-        $todoId = $this->todoRepository->create($data);
+        $todoId = $this->todoRepository->add($data);
         return $this->todoRepository->findById($todoId);
     }
 
-    public function searchTodos(string $keyword = '', ?string $assignee = null): array {
+    public function searchTodos(string $keyword = '', string $assignee = ''): array {
         return $this->todoRepository->search($keyword, $assignee);
     }
 }

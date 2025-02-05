@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchForm = document.getElementById('searchForm');
     const searchButton = document.getElementById('searchButton');
     const resetButton = document.getElementById('resetButton');
+    const searchKeyword = document.getElementById('searchKeyword');
+    const searchAssignee = document.getElementById('searchAssignee');
     
     function showLoading(button, otherButton) {
         const normalState = button.querySelector('.normal-state');
@@ -13,11 +15,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
         showLoading(searchButton, resetButton);
+        this.submit();
     });
 
     resetButton.addEventListener('click', function() {
         showLoading(resetButton, searchButton);
-        window.location.href = window.location.pathname;
+        searchKeyword.value = '';
+        searchAssignee.value = '';
+        searchForm.submit();
     });
 });

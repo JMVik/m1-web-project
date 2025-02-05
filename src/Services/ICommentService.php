@@ -2,5 +2,5 @@
 namespace TodosAPI\Services;
 
 interface ICommentService {
-    public function create(array $data): array;
+    public function post(array $data): array;
 }

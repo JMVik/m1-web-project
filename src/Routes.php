@@ -30,9 +30,7 @@ class Routes
 
                 $keyword = $request->getQueryParams()['q'] ?? '';
                 $assignee = $request->getQueryParams()['assignee'] ?? '';
-                $todos = (!empty($keyword) || !empty($assignee))
-                    ? $todoService->searchTodos($keyword, $assignee)
-                    : $todoService->getUserTodos($_SESSION['user']['id']);
+                $todos = $todoService->searchTodos($keyword, $assignee);
 
                 $users = $userService->getAllUsers();
 
@@ -42,15 +40,18 @@ class Routes
                     'session' => $_SESSION,
                     'todos' => $todos,
                     'users' => $users,
-                    'success' => ToastMessage::get('success')
+                    'success' => ToastMessage::get('success'),
+                    'searchKeywordQuery' => $keyword,
+                    'searchAssigneeQuery' => $assignee
                 ]);
             });
             
-            $app->get('/todos/{id}', [TodoController::class, 'show']);
-            $app->post('/api/todos', [TodoController::class, 'create']);
-            $app->post('/web/todos', [TodoController::class, 'create']);
-            $app->get('/api/todos/{id}', [TodoController::class, 'showAPI']);
-            $app->post('/api/todos/{taskId}/comments', [CommentController::class, 'create']);
+            $app->post('/api/todos', [TodoController::class, 'post']);
+            $app->post('/web/todos', [TodoController::class, 'post']);
+            $app->get('api/todos', [TodoController::class, 'getAll']);
+            $app->get('/todos/{id}', [TodoController::class, 'get']);
+            $app->get('/api/todos/{id}', [TodoController::class, 'get']);
+            $app->post('/api/todos/{taskId}/comments', [CommentController::class, 'post']);
         })->add(AuthMiddleware::class);
     }
 }

@@ -2,17 +2,16 @@
 namespace TodosAPI;
 
 use DI\Container;
+use Dotenv\Dotenv;
 use PDO;
 use TodosAPI\Controllers\{CommentController, TodoController, UserController};
-use TodosAPI\Services\{CommentService, ICommentService, TodoService, UserService, ITodoService, IUserService};
-use TodosAPI\Repositories\{CommentRepository,
-    ICommentRepository,
-    TodoRepository,
-    UserRepository,
-    ITodoRepository,
-    IUserRepository};
-
-use Dotenv\Dotenv;
+use TodosAPI\Repositories\{Comment\CommentRepository,
+    Comment\ICommentRepository,
+    Todo\ITodoRepository,
+    Todo\TodoRepository,
+    User\IUserRepository,
+    User\UserRepository};
+use TodosAPI\Services\{CommentService, ICommentService, ITodoService, IUserService, TodoService, UserService};
 
 
 class Dependencies
