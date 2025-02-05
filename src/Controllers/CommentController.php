@@ -16,8 +16,8 @@ class CommentController
     public function post(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface {
         $data = $request->getParsedBody();
         $data['task_id'] = $args['taskId'];
-       
         $data['created_by'] = $_SESSION['user']['id'] ?? 1;
+        $data['created_at'] = date('Y-m-d H:i:s');
 
         try {
             $comment = $this->commentService->post($data);

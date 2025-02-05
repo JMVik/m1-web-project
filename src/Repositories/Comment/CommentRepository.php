@@ -10,11 +10,11 @@ class CommentRepository extends CrudRepository implements ICommentRepository {
     public function __construct(PDO $db) {
         parent::__construct($db);
         $this->defaultSelects = [
-            'c.*',
+            't.*',
             'u.email as creator_email'
         ];
         $this->joinTables = [
-            'LEFT JOIN users u ON c.created_by = u.id'
+            'LEFT JOIN users u ON t.created_by = u.id'
         ];
     }
 }

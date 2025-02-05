@@ -11,6 +11,7 @@ use TodosAPI\Middlewares\AuthMiddleware;
 use Slim\Views\Twig;
 use TodosAPI\Middlewares\ToastMessage;
 use TodosAPI\Services\ITodoService;
+use TodosAPI\Services\IUserService;
 
 class Routes
 {
@@ -25,16 +26,20 @@ class Routes
             $app->get('/', function (Request $request, Response $response) use ($app) {
                 $container = $app->getContainer();
                 $todoService = $container->get(ITodoService::class);
+                $userService = $container->get(IUserService::class);
 
                 $keyword = $request->getQueryParams()['q'] ?? '';
                 $assignee = $request->getQueryParams()['assignee'] ?? '';
                 $todos = $todoService->searchTodos($keyword, $assignee);
+
+                $users = $userService->getAllUsers();
 
                 $view = Twig::fromRequest($request);
                 return $view->render($response, 'home.twig', [
                     'title' => 'Accueil',
                     'session' => $_SESSION,
                     'todos' => $todos,
+                    'users' => $users,
                     'success' => ToastMessage::get('success'),
                     'searchKeywordQuery' => $keyword,
                     'searchAssigneeQuery' => $assignee

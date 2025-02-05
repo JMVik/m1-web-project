@@ -26,14 +26,13 @@ document.addEventListener('DOMContentLoaded', function() {
             method: 'POST',
             data: formDataObject,
             success: function(comment) {
-                console.log('Réponse reçue:', comment);
                 const commentHtml = `
                     <div class="card mb-3">
-                        <div class="card-body">
-                            <p class="card-text">${comment.comment}</p>
-                            <div class="d-flex justify-content-between">
-                                <small class="text-muted">Par ${comment.creator_email}</small>
-                                <small class="text-muted">${new Date(comment.created_at).toLocaleString('fr-FR')}</small>
+                        <div class="card-body py-2 px-3">
+                            <p class="card-text mb-2">${comment.comment}</p>
+                            <div class="d-flex flex-wrap justify-content-between text-muted small">
+                                <span class="me-2">${comment.creator_email}</span>
+                                <span>${new Date(comment.created_at).toLocaleString('fr-FR')}</span>
                             </div>
                         </div>
                     </div>
